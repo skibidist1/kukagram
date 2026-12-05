@@ -84,6 +84,8 @@ Rules for the user, in Russian:
 
 ## Account search and groups
 
+- F1 also acts as Enter throughout Kukagram. Shift, Control, Option and
+  Command combinations follow the same behavior as the matching Enter keys.
 - Press ⌘⌥K or choose «Поиск аккаунта» in ☰. Search by name, local
   label, username or phone. Select a result and press Enter to switch.
 - Select «Изменить подпись» to save a local label for an account.

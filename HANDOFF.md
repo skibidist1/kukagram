@@ -3,6 +3,18 @@
 Read `README-KUKAGRAM.md` first (working rules). This note is the current
 state and the next steps.
 
+## F1 as Enter (2026-12-05, Codex)
+
+- F1 is an additional Enter key throughout Kukagram. `Sandbox::notify()`
+  maps key presses, releases and shortcut overrides to Return, preserving
+  modifiers and repeat behavior. The physical Enter keys still work.
+- The arm64 Release build and `git diff --check` passed. Standalone Qt
+  checks using the actual mapping passed for input submission, default
+  dialog buttons, modifiers, repeat and event acceptance. Synthetic account
+  search and grid checks passed with F1 activation and a single switch.
+- Test helpers and build logs are outside Git. No personal account data or
+  private API values were read or changed.
+
 ## Account grid and animation (2026-11-28, Codex)
 
 - The account grid renders avatars on demand and stores them in Qt's bounded

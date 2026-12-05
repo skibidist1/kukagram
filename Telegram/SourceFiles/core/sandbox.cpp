@@ -40,6 +40,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #endif // Q_OS_MAC
 
 #include <QtCore/QLockFile>
+#include <QtGui/QKeyEvent>
 #include <QtGui/QSessionManager>
 #include <QtGui/QScreen>
 
@@ -791,6 +792,29 @@ bool Sandbox::notify(QObject *receiver, QEvent *e) {
 	}
 
 	const auto wrap = createEventNestingLevel();
+	if (e->type() == QEvent::KeyPress
+		|| e->type() == QEvent::KeyRelease
+		|| e->type() == QEvent::ShortcutOverride) {
+		const auto key = static_cast<QKeyEvent*>(e);
+		if (key->key() == Qt::Key_F1) {
+			auto enter = QKeyEvent(
+				e->type(),
+				Qt::Key_Return,
+				key->modifiers(),
+				0,
+				0,
+				0,
+				u"\r"_q,
+				key->isAutoRepeat(),
+				key->count(),
+				key->device());
+			enter.setTimestamp(key->timestamp());
+			enter.setAccepted(key->isAccepted());
+			const auto result = QApplication::notify(receiver, &enter);
+			e->setAccepted(enter.isAccepted());
+			return result;
+		}
+	}
 	if (e->type() == QEvent::UpdateRequest) {
 		const auto weak = QPointer<QObject>(receiver);
 		_widgetUpdateRequests.fire({});
