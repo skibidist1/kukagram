@@ -12,8 +12,13 @@ state and the next steps.
   checks using the actual mapping passed for input submission, default
   dialog buttons, modifiers, repeat and event acceptance. Synthetic account
   search and grid checks passed with F1 activation and a single switch.
-- Test helpers and build logs are outside Git. No personal account data or
-  private API values were read or changed.
+- The signed package passed a portable-profile smoke check: F1 opened the
+  QR screen, submitted the empty phone form and dismissed the missing-tdata
+  warning. No login credentials were entered. The installed app was replaced
+  and restarted; its main window appeared. The previous app is preserved in
+  `~/Developer/kukagram-backups/before-f1-20261205-220739/kukagram.app`.
+- Test helpers and build logs are outside Git. Personal session files and
+  private API values were not read or edited.
 
 ## Account grid and animation (2026-11-28, Codex)
 
